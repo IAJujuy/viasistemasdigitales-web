@@ -1827,3 +1827,215 @@ body.viewport-page {
 @media (max-width: 560px) {
   .screen-inline-link { min-height: 21px; margin-top: 5px; padding-inline: 7px; font-size: 7px; }
 }
+
+/* ========================================================================== 
+   VIA WEB 16.5.2 — Portada móvil en flujo + CTA post-video siempre visible
+   Alcance: solo home en teléfonos. Desktop y páginas internas no se alteran.
+   ========================================================================== */
+@media (max-width: 560px) {
+  html:has(body.viewport-page),
+  body.viewport-page {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body.home-page {
+    background: #f5f8fb;
+  }
+
+  .home-stage {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    min-height: calc(100dvh - 64px);
+    padding: 34px 16px 24px;
+    overflow: hidden;
+  }
+
+  .home-stage__background,
+  .home-stage__background img,
+  .home-stage__veil {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .home-stage__background img {
+    object-fit: cover;
+    object-position: 42% center;
+  }
+
+  .home-message {
+    position: relative;
+    left: auto;
+    top: auto;
+    z-index: 3;
+    order: 1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .home-message h1 {
+    gap: 6px;
+    width: 100%;
+    font-size: clamp(34px, 9.8vw, 42px);
+    line-height: .98;
+  }
+
+  .home-cap {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    z-index: 4;
+    order: 2;
+    width: min(92vw, 430px);
+    height: auto;
+    max-width: 100%;
+    aspect-ratio: 4 / 5;
+    margin: 22px auto 0;
+    overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 18px 42px rgba(25, 59, 88, .13);
+    animation: none;
+  }
+
+  .home-cap__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 24%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .home-cap__play-indicator {
+    width: 62px;
+  }
+
+  .home-cap__end-hint {
+    left: 50%;
+    bottom: 16px;
+    z-index: 9;
+    width: max-content;
+    max-width: calc(100% - 28px);
+    padding: 9px 14px;
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .home-oruga {
+    position: relative;
+    left: -25%;
+    bottom: auto;
+    z-index: 6;
+    order: 3;
+    align-self: center;
+    width: 76px;
+    margin: -92px 0 25px;
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .home-agents {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    z-index: 5;
+    order: 4;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 7px;
+    margin: 0;
+  }
+
+  .home-agents__label {
+    margin: 0 0 5px;
+    font-size: 8px;
+    letter-spacing: .1em;
+  }
+
+  .home-agents a {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 6px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 6px 7px;
+    border-radius: 14px;
+  }
+
+  .home-agent-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .home-agents strong {
+    overflow: hidden;
+    font-size: 10px;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .home-agents small {
+    display: none;
+  }
+
+  .home-visit-counter {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    z-index: 5;
+    order: 5;
+    align-self: flex-start;
+    min-height: 22px;
+    margin: 9px 0 0;
+    padding: 4px 8px;
+    font-size: 7px;
+  }
+
+  .home-visit-counter strong {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-stage {
+    padding-inline: 12px;
+  }
+
+  .home-message h1 {
+    font-size: clamp(31px, 9.7vw, 37px);
+  }
+
+  .home-cap {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .home-agents {
+    gap: 5px;
+  }
+
+  .home-agents a {
+    grid-template-columns: 30px minmax(0, 1fr);
+    min-height: 50px;
+    padding: 5px;
+  }
+
+  .home-agent-thumb {
+    width: 30px;
+    height: 30px;
+  }
+
+  .home-agents strong {
+    font-size: 9px;
+  }
+}
