@@ -1,0 +1,36 @@
+# Roadmap público VIA Web / PIT
+
+## Gate 0 — Línea base
+
+- Release 16.5.1 congelada.
+- Tests y manifiesto aprobados.
+- Repositorios y variables por ambiente documentados.
+
+## Sprint 1 — Integración real
+
+- HTTPS.
+- Backend de staging.
+- PostgreSQL persistente.
+- Web → PIT → operador → Web.
+- Timeline EVIN.
+- Reporte E2E.
+
+## Sprint 2 — Confianza
+
+- Aislamiento por organización.
+- Backups y restauración.
+- Identidad central y MFA.
+- Observabilidad y runbooks.
+
+## Sprint 3 — Piloto
+
+- Operación acotada.
+- Usuarios y datos de bajo riesgo.
+- Métricas y soporte.
+- Informe de cierre EVIN.
+
+## Sprint 4 — Financiamiento y expansión
+
+- Créditos tecnológicos.
+- Start-Up Chile Build y programas compatibles.
+- Primeras validaciones en Chile y Brasil.
