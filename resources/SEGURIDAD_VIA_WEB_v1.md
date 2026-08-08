@@ -1,4 +1,4 @@
-# Seguridad pública — VIA Web 16.7.5
+# Seguridad pública — VIA Web 16.7.6
 
 ## Controles de la release
 

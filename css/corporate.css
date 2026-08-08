@@ -3428,3 +3428,74 @@ html[lang="pt"] .contact-channel-card--recommended::after { content: "RECOMENDAD
     width: min(94vw, 405px) !important;
   }
 }
+
+
+/* ========================================================================== 
+   VIA WEB 16.7.6 — Ajuste fino mobile del hero y cabecera
+   Objetivo: mejorar composición en celular sin alterar desktop.
+   ========================================================================== */
+@media (max-width: 760px) {
+  .site-header__inner--wide {
+    padding-inline: 18px !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+
+  .site-brand--dark {
+    justify-self: start !important;
+    padding-left: 2px !important;
+  }
+
+  .site-brand--dark img {
+    width: 86px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    transform: none !important;
+  }
+
+  .menu-toggle--dark {
+    margin-right: 2px !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .eyebrow {
+    margin-bottom: 14px !important;
+    color: var(--via-blue-600) !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero h1 {
+    color: var(--via-navy-900) !important;
+    font-size: clamp(31px, 8.8vw, 39px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.04em !important;
+    text-wrap: balance;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__lead {
+    margin-top: 16px !important;
+    color: #566b83 !important;
+    font-size: 15px !important;
+    line-height: 1.58 !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__actions {
+    margin-top: 22px !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__visual {
+    margin-top: 18px !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .proof-pill {
+    color: #55708d !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-brand--dark img {
+    width: 82px !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero h1 {
+    font-size: clamp(29px, 8.6vw, 36px) !important;
+  }
+}
