@@ -2,7 +2,7 @@
 
 ## Gate 0 — Línea base
 
-- Release 16.7.6 congelada.
+- Release 16.7.7 congelada.
 - Tests y manifiesto aprobados.
 - Repositorios y variables por ambiente documentados.
 

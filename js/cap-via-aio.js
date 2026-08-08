@@ -29,7 +29,7 @@
 
   const config = window.CAP_VIA_CONFIG || {};
   const apiBase = String(config.apiBase || "").replace(/\/$/, "");
-  const release = String(config.release || "16.7.6");
+  const release = String(config.release || "16.7.7");
   const environment = String(config.environment || "local");
   const agentMode = config.agentMode === "backend" ? "backend" : "local_demo";
   const agentResponsePath = String(config.agentResponsePath || "/api/public/chat/respond");
