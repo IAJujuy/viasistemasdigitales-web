@@ -1,119 +1,117 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#344859">
-  <meta name="cap-via-release" content="16.5.1">
-  <meta name="description" content="Demo trilingüe de CAP VIA, Agente de Inteligencia Operacional de VIA Sistemas Digitales.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://demo.viasistemasdigitales.com/cap-via-aio.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="CAP VIA | Demo Sistema PIT">
-  <meta property="og:description" content="Demostración de conversación, trazabilidad y responsabilidad humana con datos ficticios.">
-  <meta property="og:image" content="https://viasistemasdigitales.com/img/og-via.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>CAP VIA | Demo Sistema PIT</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-  <link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#344859" name="theme-color"/>
+<meta content="16.7.3" name="cap-via-release"/>
+<meta content="Demo trilingüe de CAP VIA, Agente de Inteligencia Operacional de VIA Sistemas Digitales." name="description"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<link href="https://viasistemasdigitales.com/cap-via-aio.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="CAP VIA | Demo Sistema PIT" property="og:title"/>
+<meta content="Demostración de conversación, trazabilidad y responsabilidad humana con datos ficticios." property="og:description"/>
+<meta content="https://viasistemasdigitales.com/img/og-via.webp" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<title>CAP VIA | Demo Sistema PIT</title>
+<link href="img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="css/styles.css" rel="stylesheet"/>
 </head>
 <body class="aio-page">
-  <a class="skip-link demo-skip-link" href="#chatPanel">Ir a la conversación</a>
-  <div class="aio-shell">
-    <header class="aio-header">
-      <a class="aio-header__item aio-brand" href="index.html" aria-label="Volver a VIA Sistemas Digitales">
-        <span class="aio-header__primary aio-brand__primary">
-          <img class="aio-brand__logo" src="img/via-logo.webp" width="180" height="68" alt="VIA">
-          <span class="aio-brand__name">Sistemas Digitales</span>
-        </span>
-      </a>
-
-      <nav class="aio-header__item agent-switcher" aria-label="Agentes tecnológicos VIA">
-        <a href="cap-via-aio.html" aria-current="page">CAP VIA</a>
-        <a href="jp-via.html">JP VIA</a>
-        <a href="llamita.html">LLAMITA</a>
-        <a href="oruga-via.html">ORUGA VIA</a>
-      </nav>
-
-      <div class="aio-header__item aio-tools">
-        <label class="aio-language" for="languageSelect"><span class="sr-only">Idioma</span>
-          <select id="languageSelect" aria-label="Idioma de la demostración">
-            <option value="es">ES</option>
-            <option value="en">EN</option>
-            <option value="pt">PT</option>
-          </select>
-        </label>
-        <span class="aio-evin__mark">EVIN</span>
-      </div>
-    </header>
-
-    <main class="aio-main">
-      <section class="aio-mobile" aria-label="CAP VIA para dispositivos móviles">
-        <p class="aio-mobile__kicker" data-i18n="demoLabel">Demo con datos ficticios</p>
-        <h1>CAP VIA</h1>
-        <img class="aio-mobile__avatar" src="img/cap-via-card.webp" width="460" height="580" alt="CAP VIA">
-        <p data-i18n="agentRole">Agente de Inteligencia Operacional</p>
-        <button class="aio-mobile__button" type="button" id="mobileChatOpen" data-i18n="talk">Conversar</button>
-      </section>
-
-      <section class="aio-presence" aria-label="CAP VIA">
-        <img class="aio-presence__avatar" src="img/cap-via-hero.webp" width="760" height="950" alt="CAP VIA">
-      </section>
-
-      <section class="aio-stage" id="aioStage">
-        <div class="aio-intro" id="aioIntro">
-          <p class="aio-demo-label" data-i18n="demoLabel">Demo con datos ficticios</p>
-          <div class="aio-intro__concepts" aria-label="Conceptos principales de CAP VIA">
-            <p class="aio-intro__concept aio-intro__concept--lead" data-i18n="introLead">CAP VIA comprende necesidades, organiza contexto y orienta la creación de casos dentro del <strong>Sistema PIT.</strong></p>
-            <p class="aio-intro__concept"><strong data-i18n="pit">Puestos Inteligentes de Trabajo.</strong></p>
-            <p class="aio-intro__concept"><strong data-i18n="eventFirst">Eventos, evidencia y responsabilidad humana.</strong></p>
-          </div>
-          <div class="aio-intro__capabilities" aria-label="Capacidades validadas">
-            <span data-i18n="languages">ES · EN · PT</span><span data-i18n="traceability">Trazabilidad</span>
-          </div>
-        </div>
-
-        <section class="chat chat--collapsed" id="chatPanel" aria-labelledby="chatTitle">
-          <header class="chat__header">
-            <button class="chat__toggle" type="button" id="chatToggle" aria-controls="chatBody" aria-expanded="false" aria-label="Abrir conversación con CAP VIA">
-              <span class="chat__identity">
-                <span class="chat__mini-avatar" aria-hidden="true"><img src="img/cap-via-thumb.webp" width="96" height="120" alt=""></span>
-                <span>
-                  <span class="chat__name-row"><strong id="chatTitle">CAP VIA</strong><span class="chat__status" id="connectionStatus" aria-live="polite"><span aria-hidden="true"></span><span id="connectionStatusText">Demo local</span></span></span>
-                  <span class="chat__role" data-i18n="agentRole">Agente de Inteligencia Operacional</span>
-                </span>
-              </span>
-            </button>
-            <button class="chat__reset" type="button" id="resetChat" aria-label="Iniciar una nueva conversación" title="Nueva conversación">
-              <span class="chat__reset-text" data-i18n="newConversation">Nueva conversación</span><span class="chat__reset-icon" aria-hidden="true">+</span>
-            </button>
-          </header>
-
-          <div class="chat__body" id="chatBody" aria-hidden="true" inert>
-            <div class="chat__context" role="note"><span class="chat__context-mark">CAP</span><p data-i18n="principle">Primero comprender. Después orientar. Finalmente proponer.</p></div>
-            <div class="chat__privacy" role="note"><strong data-i18n="privacyTitle">Demostración:</strong> <span data-i18n="privacyText">no ingreses datos sensibles ni información real de terceros.</span> <a href="privacy.html" data-i18n="privacyLink">Privacidad</a>.</div>
-            <div class="chat__messages" id="chatMessages" aria-live="polite" aria-relevant="additions" aria-label="Mensajes de la conversación"></div>
-            <div class="chat__suggestions" id="suggestions" aria-label="Opciones sugeridas">
-              <button type="button" data-message-key="improve" data-i18n="suggestImprove">Mejorar una operación</button>
-              <button type="button" data-message-key="agent" data-i18n="suggestAgent">Evaluar un agente de IA</button>
-              <button type="button" data-message-key="pit" data-i18n="suggestPit">Conocer un Puesto Inteligente de Trabajo</button>
-            </div>
-            <form class="chat__composer" id="chatForm">
-              <label class="sr-only" for="chatInput" data-i18n="inputLabel">Escribe tu mensaje</label>
-              <textarea id="chatInput" name="message" rows="1" maxlength="1200" placeholder="Cuéntame sobre tu proceso, empresa o proyecto..." autocomplete="off" required></textarea>
-              <button class="chat__send" type="submit" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.2 21 12 3.4 3.8l-.1 6.4 11.4 1.8-11.4 1.8.1 6.4Z"></path></svg></button>
-            </form>
-            <footer class="chat__footer" id="chatFooter">Demostrador local · Conversación temporal en este navegador</footer>
-          </div>
-        </section>
-        <div class="sr-only" id="chatAnnouncement" aria-live="polite"></div>
-      </section>
-    </main>
-  </div>
-
-  <script src="js/runtime-config.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/privacy-controls.js"></script>
-  <script src="js/cap-via-aio.js"></script>
+<a class="skip-link demo-skip-link" href="#chatPanel">Ir a la conversación</a>
+<div class="aio-shell">
+<header class="aio-header">
+<a aria-label="Volver a VIA Sistemas Digitales" class="aio-header__item aio-brand" href="index.html">
+<span class="aio-header__primary aio-brand__primary">
+<img alt="VIA" class="aio-brand__logo" height="68" src="img/via-logo.webp" width="180"/>
+<span class="aio-brand__name">Sistemas Digitales</span>
+</span>
+</a>
+<nav aria-label="Agentes tecnológicos VIA" class="aio-header__item agent-switcher">
+<a aria-current="page" href="cap-via-aio.html">CAP VIA</a>
+<a href="jp-via.html">JP VIA</a>
+<a href="llamita.html">LLAMITA</a>
+<a href="oruga-via.html">ORUGA VIA</a>
+</nav>
+<div class="aio-header__item aio-tools">
+<label class="aio-language" for="languageSelect"><span class="sr-only">Idioma</span>
+<select aria-label="Idioma de la demostración" id="languageSelect">
+<option value="es">ES</option>
+<option value="en">EN</option>
+<option value="pt">PT</option>
+</select>
+</label>
+<span class="aio-evin__mark">EVIN</span>
+</div>
+</header>
+<main class="aio-main">
+<section aria-label="CAP VIA para dispositivos móviles" class="aio-mobile">
+<p class="aio-mobile__kicker" data-i18n="demoLabel">Demo con datos ficticios</p>
+<h1>CAP VIA</h1>
+<img alt="CAP VIA" class="aio-mobile__avatar" height="580" src="img/cap-via-card.webp" width="460"/>
+<p data-i18n="agentRole">Agente de Inteligencia Operacional</p>
+<button class="aio-mobile__button" data-i18n="talk" id="mobileChatOpen" type="button">Conversar</button>
+</section>
+<section aria-label="CAP VIA" class="aio-presence">
+<img alt="CAP VIA" class="aio-presence__avatar" height="950" src="img/cap-via-hero.webp" width="760"/>
+</section>
+<section class="aio-stage" id="aioStage">
+<div class="aio-intro" id="aioIntro">
+<p class="aio-demo-label" data-i18n="demoLabel">Demo con datos ficticios</p>
+<div aria-label="Conceptos principales de CAP VIA" class="aio-intro__concepts">
+<p class="aio-intro__concept aio-intro__concept--lead" data-i18n="introLead">CAP VIA comprende necesidades, organiza contexto y orienta la creación de casos dentro del <strong>Sistema PIT.</strong></p>
+<p class="aio-intro__concept"><strong data-i18n="pit">Puestos Inteligentes de Trabajo.</strong></p>
+<p class="aio-intro__concept"><strong data-i18n="eventFirst">Eventos, evidencia y responsabilidad humana.</strong></p>
+</div>
+<div aria-label="Capacidades validadas" class="aio-intro__capabilities">
+<span data-i18n="languages">ES · EN · PT</span><span data-i18n="traceability">Trazabilidad</span>
+</div>
+<div aria-label="Próximos pasos" class="aio-intro__actions">
+<a href="product.html">Ver cómo llega al PIT</a>
+<a data-contact-entry="diagnostic" data-track-event="diagnostic_cta_clicked" href="contact.html">Solicitar diagnóstico</a>
+</div>
+</div>
+<section aria-labelledby="chatTitle" class="chat chat--collapsed" id="chatPanel">
+<header class="chat__header">
+<button aria-controls="chatBody" aria-expanded="false" aria-label="Abrir conversación con CAP VIA" class="chat__toggle" id="chatToggle" type="button">
+<span class="chat__identity">
+<span aria-hidden="true" class="chat__mini-avatar"><img alt="" height="120" src="img/cap-via-thumb.webp" width="96"/></span>
+<span>
+<span class="chat__name-row"><strong id="chatTitle">CAP VIA</strong><span aria-live="polite" class="chat__status" id="connectionStatus"><span aria-hidden="true"></span><span id="connectionStatusText">Demo local</span></span></span>
+<span class="chat__role" data-i18n="agentRole">Agente de Inteligencia Operacional</span>
+</span>
+</span>
+</button>
+<button aria-label="Iniciar una nueva conversación" class="chat__reset" id="resetChat" title="Nueva conversación" type="button">
+<span class="chat__reset-text" data-i18n="newConversation">Nueva conversación</span><span aria-hidden="true" class="chat__reset-icon">+</span>
+</button>
+</header>
+<div aria-hidden="true" class="chat__body" id="chatBody" inert="">
+<div class="chat__context" role="note"><span class="chat__context-mark">CAP</span><p data-i18n="principle">Primero comprender. Después orientar. Finalmente proponer.</p></div>
+<div class="chat__privacy" role="note"><strong data-i18n="privacyTitle">Demostración:</strong> <span data-i18n="privacyText">no ingreses datos sensibles ni información real de terceros.</span> <a data-i18n="privacyLink" href="privacy.html">Privacidad</a>.</div>
+<div aria-label="Mensajes de la conversación" aria-live="polite" aria-relevant="additions" class="chat__messages" id="chatMessages"></div>
+<div aria-label="Opciones sugeridas" class="chat__suggestions" id="suggestions">
+<button data-i18n="suggestImprove" data-message-key="improve" type="button">Mejorar una operación</button>
+<button data-i18n="suggestAgent" data-message-key="agent" type="button">Evaluar un agente de IA</button>
+<button data-i18n="suggestPit" data-message-key="pit" type="button">Conocer un Puesto Inteligente de Trabajo</button>
+</div>
+<form class="chat__composer" id="chatForm">
+<label class="sr-only" data-i18n="inputLabel" for="chatInput">Escribe tu mensaje</label>
+<textarea autocomplete="off" id="chatInput" maxlength="1200" name="message" placeholder="Cuéntame sobre tu proceso, empresa o proyecto..." required="" rows="1"></textarea>
+<button aria-label="Enviar mensaje" class="chat__send" type="submit"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3.4 20.2 21 12 3.4 3.8l-.1 6.4 11.4 1.8-11.4 1.8.1 6.4Z"></path></svg></button>
+</form>
+<footer class="chat__footer" id="chatFooter">Demostrador local · Conversación temporal en este navegador</footer>
+</div>
+</section>
+<div aria-live="polite" class="sr-only" id="chatAnnouncement"></div>
+</section>
+</main>
+</div>
+<script src="js/runtime-config.js"></script>
+<script src="js/config.js"></script>
+<script src="js/privacy-controls.js"></script>
+<script src="js/site-analytics.js"></script>
+<script src="js/cap-via-aio.js"></script>
 </body>
 </html>

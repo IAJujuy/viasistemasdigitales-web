@@ -1,55 +1,56 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#344859">
-  <meta name="cap-via-release" content="16.5.1">
-  <meta name="description" content="La arquitectura separa experiencia pública, control operativo, agentes especializados y trazabilidad EVIN para mantener responsabilidades claras.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://viasistemasdigitales.com/architecture.html">
-  <link rel="alternate" hreflang="es" href="https://viasistemasdigitales.com/architecture.html">
-  <link rel="alternate" hreflang="en" href="https://viasistemasdigitales.com/en/architecture.html">
-  <link rel="alternate" hreflang="pt" href="https://viasistemasdigitales.com/pt/architecture.html">
-  <link rel="alternate" hreflang="x-default" href="https://viasistemasdigitales.com/architecture.html">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_AR">
-  <meta property="og:title" content="Arquitectura pública VIA / PIT | VIA Sistemas Digitales">
-  <meta property="og:description" content="La arquitectura separa experiencia pública, control operativo, agentes especializados y trazabilidad EVIN para mantener responsabilidades claras.">
-  <meta property="og:url" content="https://viasistemasdigitales.com/architecture.html">
-  <meta property="og:image" content="https://viasistemasdigitales.com/img/og-via.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>Arquitectura pública VIA / PIT | VIA Sistemas Digitales</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-  <link rel="apple-touch-icon" href="img/favicon-192.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/corporate.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#344859" name="theme-color"/>
+<meta content="16.7.3" name="cap-via-release"/>
+<meta content="La arquitectura separa experiencia pública, control operativo, agentes especializados y trazabilidad EVIN para mantener responsabilidades claras." name="description"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<link href="https://viasistemasdigitales.com/architecture.html" rel="canonical"/>
+<link href="https://viasistemasdigitales.com/architecture.html" hreflang="es" rel="alternate"/>
+<link href="https://viasistemasdigitales.com/en/architecture.html" hreflang="en" rel="alternate"/>
+<link href="https://viasistemasdigitales.com/pt/architecture.html" hreflang="pt" rel="alternate"/>
+<link href="https://viasistemasdigitales.com/architecture.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="es_AR" property="og:locale"/>
+<meta content="Arquitectura pública VIA / PIT | VIA Sistemas Digitales" property="og:title"/>
+<meta content="La arquitectura separa experiencia pública, control operativo, agentes especializados y trazabilidad EVIN para mantener responsabilidades claras." property="og:description"/>
+<meta content="https://viasistemasdigitales.com/architecture.html" property="og:url"/>
+<meta content="https://viasistemasdigitales.com/img/og-via.webp" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<title>Arquitectura pública VIA / PIT | VIA Sistemas Digitales</title>
+<link href="img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="img/favicon-192.png" rel="apple-touch-icon"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="css/corporate.css" rel="stylesheet"/>
 </head>
 <body class="viewport-page screen-page screen-page--architecture">
 <a class="skip-link" href="#main-content">Skip</a>
 <header class="site-header site-header--dark">
-  <div class="site-header__inner site-header__inner--wide">
-    <a class="site-brand site-brand--dark" href="index.html" aria-label="VIA Sistemas Digitales">
-      <img src="img/via-logo.webp" width="180" height="68" alt="VIA">
-      <span class="site-brand__text"><strong>Sistemas Digitales</strong></span>
-    </a>
-    <button class="menu-toggle menu-toggle--dark" type="button" aria-label="Menu" aria-controls="siteNav" aria-expanded="false" data-menu-toggle><span></span></button>
-    <nav class="site-nav site-nav--dark" id="siteNav" aria-label="Main navigation" data-site-nav>
-      <div class="site-nav__pill"><a href="product.html">Producto</a><a href="how.html">Cómo funciona</a><a href="security.html">Seguridad</a><a href="company.html">Empresa</a></div>
-      <div class="language-nav language-nav--dark" aria-label="Language"><a href="architecture.html" hreflang="es" lang="es" aria-current="page">ES</a><a href="en/architecture.html" hreflang="en" lang="en">EN</a><a href="pt/architecture.html" hreflang="pt" lang="pt">PT</a></div>
-      <a class="site-nav__cta site-nav__cta--light" href="cap-via-aio.html" data-track-event="demo_opened">Ver demostración</a>
-    </nav>
-    <span class="site-evin" aria-label="Tecnologías EVIN"><span class="site-evin__prefix">Tecnologías</span><strong>EVIN</strong></span>
-  </div>
+<div class="site-header__inner site-header__inner--wide">
+<a aria-label="VIA Sistemas Digitales" class="site-brand site-brand--dark" href="index.html">
+<img alt="VIA" height="68" src="img/via-logo.webp" width="180"/>
+<span class="site-brand__text"><strong>Sistemas Digitales</strong></span>
+</a>
+<button aria-controls="siteNav" aria-expanded="false" aria-label="Menu" class="menu-toggle menu-toggle--dark" data-menu-toggle="" type="button"><span></span></button>
+<nav aria-label="Main navigation" class="site-nav site-nav--dark" data-site-nav="" id="siteNav">
+<div class="site-nav__pill"><a href="product.html">Producto</a><a href="how.html">Cómo funciona</a><a data-track-event="demo_opened" href="cap-via-aio.html">Demo</a><a href="security.html">Seguridad</a><a href="company.html">Empresa</a></div>
+<div aria-label="Language" class="language-nav language-nav--dark"><a aria-current="page" href="architecture.html" hreflang="es" lang="es">ES</a><a href="en/architecture.html" hreflang="en" lang="en">EN</a><a href="pt/architecture.html" hreflang="pt" lang="pt">PT</a></div>
+<a class="site-nav__cta site-nav__cta--light" data-contact-entry="diagnostic" data-track-event="diagnostic_cta_clicked" href="contact.html">Solicitar diagnóstico</a>
+</nav>
+<span aria-label="Tecnologías EVIN" class="site-evin"><span class="site-evin__prefix">Tecnologías</span><strong>EVIN</strong></span>
+</div>
 </header>
-<main id="main-content" class="screen-stage">
-  <div class="screen-stage__background" aria-hidden="true"></div>
-  <section class="screen-shell" aria-labelledby="pageTitle">
-    <header class="screen-heading"><p>ARQUITECTURA DE ALTO NIVEL</p><h1 id="pageTitle">Arquitectura pública VIA / PIT</h1><span>La arquitectura separa experiencia pública, control operativo, agentes especializados y trazabilidad EVIN para mantener responsabilidades claras.</span></header>
-    <div class="screen-grid"><article class="screen-card"><span>01</span><h2>Web pública</h2><p>Presenta VIA, PIT, demostración y políticas. No contiene secretos servidor a servidor.</p></article><article class="screen-card"><span>02</span><h2>CAP VIA</h2><p>Recibe y organiza la necesidad; opera con reglas y contratos explícitos y puede degradarse de forma honesta.</p></article><article class="screen-card"><span>03</span><h2>Sistema PIT</h2><p>Gestiona identidad, roles, conversaciones, casos, responsables, estados, respuesta humana y cierres.</p></article><article class="screen-card"><span>04</span><h2>Agentes especializados</h2><p>Llamita, Oruga y JP VIA conservan misiones y límites separados; se integran mediante handoffs gobernados.</p></article><article class="screen-card"><span>05</span><h2>EVIN Event-First</h2><p>Actor, acción, entidad, fecha, correlación, evidencia y resultado permiten reconstruir la historia operacional.</p></article><article class="screen-card"><span>06</span><h2>Ambientes</h2><p>Local para desarrollo, staging para demostración conectada y producción solo después de seguridad, aislamiento, backups y validación legal.</p></article></div>
-    <div class="screen-note screen-note--actions"><span>Regla de verdad: una URL configurada no prueba integración; el éxito debe confirmarse técnicamente.</span><div class="screen-note__actions"><a class="screen-primary-action" href="product.html">Volver a Producto</a><a class="screen-primary-action" href="resources/ARQUITECTURA_PUBLICA_VIA_PIT_v1.md" download data-track-event="resource_downloaded">Descargar Markdown</a></div></div>
-    <nav class="screen-utility" aria-label="Secondary navigation"><a href="pilot.html">Piloto</a><a href="resources.html">Recursos</a><a href="responsible-ai.html">IA responsable</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="contact.html">Contacto</a></nav>
-  </section>
+<main class="screen-stage" id="main-content">
+<div aria-hidden="true" class="screen-stage__background"></div>
+<section aria-labelledby="pageTitle" class="screen-shell">
+<header class="screen-heading"><p>ARQUITECTURA DE ALTO NIVEL</p><h1 id="pageTitle">Arquitectura pública VIA / PIT</h1><span>La arquitectura separa experiencia pública, control operativo, agentes especializados y trazabilidad EVIN para mantener responsabilidades claras.</span></header>
+<div class="screen-grid"><article class="screen-card"><span>01</span><h2>Web pública</h2><p>Presenta VIA, PIT, demostración y políticas. No contiene secretos servidor a servidor.</p></article><article class="screen-card"><span>02</span><h2>CAP VIA</h2><p>Recibe y organiza la necesidad; opera con reglas y contratos explícitos y puede degradarse de forma honesta.</p></article><article class="screen-card"><span>03</span><h2>Sistema PIT</h2><p>Gestiona identidad, roles, conversaciones, casos, responsables, estados, respuesta humana y cierres.</p></article><article class="screen-card"><span>04</span><h2>Agentes especializados</h2><p>Llamita, Oruga y JP VIA conservan misiones y límites separados; se integran mediante handoffs gobernados.</p></article><article class="screen-card"><span>05</span><h2>EVIN Event-First</h2><p>Actor, acción, entidad, fecha, correlación, evidencia y resultado permiten reconstruir la historia operacional.</p></article><article class="screen-card"><span>06</span><h2>Ambientes</h2><p>Local para desarrollo, staging para demostración conectada y producción solo después de seguridad, aislamiento, backups y validación legal.</p></article></div>
+<div class="screen-note screen-note--actions"><span>Regla de verdad: una URL configurada no prueba integración; el éxito debe confirmarse técnicamente.</span><div class="screen-note__actions"><a class="screen-primary-action" href="product.html">Volver a Producto</a><a class="screen-primary-action" data-track-event="resource_downloaded" download="" href="resources/ARQUITECTURA_PUBLICA_VIA_PIT_v1.md">Descargar Markdown</a></div></div>
+<nav aria-label="Secondary navigation" class="screen-utility"><a href="pilot.html">Piloto</a><a href="resources.html">Recursos</a><a href="responsible-ai.html">IA responsable</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="contact.html">Contacto</a></nav>
+</section>
 </main>
 <script src="js/runtime-config.js"></script>
 <script src="js/config.js"></script>

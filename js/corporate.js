@@ -139,17 +139,39 @@
     const status = document.querySelector("[data-copy-status]");
     const language = (document.documentElement.lang || "es").slice(0, 2);
     const messages = {
-      es: { ok: "Correo copiado.", fail: "Seleccioná y copiá el correo manualmente." },
-      en: { ok: "Email copied.", fail: "Select and copy the email manually." },
-      pt: { ok: "E-mail copiado.", fail: "Selecione e copie o e-mail manualmente." }
+      es: { ok: "Correo copiado. Ya podés pegarlo donde quieras.", fail: "No pude copiarlo automáticamente. El correo queda visible para copiar manualmente." },
+      en: { ok: "Email copied. You can paste it wherever you need.", fail: "Automatic copy was not available. The email remains visible for manual copy." },
+      pt: { ok: "E-mail copiado. Agora você pode colá-lo onde quiser.", fail: "Não foi possível copiar automaticamente. O e-mail continua visível para cópia manual." }
     };
+    const message = messages[language] || messages.es;
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(email);
-      if (status) status.textContent = (messages[language] || messages.es).ok;
-      window.CAP_VIA_ANALYTICS?.track?.("contact_email_copied", { domain: "viasistemasdigitales.com" });
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      }
     } catch (error) {
-      if (status) status.textContent = (messages[language] || messages.es).fail;
+      copied = false;
     }
+    if (!copied) {
+      try {
+        const helper = document.createElement("textarea");
+        helper.value = email;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        helper.style.pointerEvents = "none";
+        document.body.appendChild(helper);
+        helper.select();
+        helper.setSelectionRange(0, helper.value.length);
+        copied = document.execCommand("copy");
+        helper.remove();
+      } catch (error) {
+        copied = false;
+      }
+    }
+    if (status) status.textContent = copied ? message.ok : message.fail;
+    if (copied) window.CAP_VIA_ANALYTICS?.track?.("contact_email_copied", { domain: "viasistemasdigitales.com" });
   });
 
 })();

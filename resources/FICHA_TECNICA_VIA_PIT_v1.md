@@ -1,7 +1,7 @@
 # VIA / Sistema PIT — Ficha técnica pública
 
 **Versión:** 1.0  
-**Release web:** 16.5.1  
+**Release web:** 16.7.3  
 **Estado:** demostrador funcional; integración productiva pendiente de validación E2E.
 
 ## Producto

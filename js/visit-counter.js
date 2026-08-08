@@ -100,7 +100,13 @@
   }
 
   function start() {
-    if (!enabled || !baseUrl || !hasConsent()) return Promise.resolve(null);
+    if (!baseUrl) return Promise.resolve(null);
+    if (!enabled) {
+      // Local/file preview: show placement without creating a public visit.
+      render(null, "preview");
+      return Promise.resolve(null);
+    }
+    if (!hasConsent()) return Promise.resolve(null);
     if (inFlight) return inFlight;
     renderCached();
     inFlight = fetchCounter(shouldIncrement()).finally(() => { inFlight = null; });
@@ -109,7 +115,7 @@
 
   window.CAP_VIA_VISIT_COUNTER = Object.freeze({ refresh: start });
 
-  if (hasConsent()) start();
+  if (!enabled || hasConsent()) start();
   window.addEventListener("via:analytics-consent", (event) => {
     if (event.detail?.value === "granted") start();
   });
