@@ -3249,3 +3249,182 @@ html[lang="pt"] .contact-channel-card--recommended::after { content: "RECOMENDAD
     grid-template-columns: 1fr auto 1fr !important;
   }
 }
+
+/* ========================================================================== 
+   VIA WEB 16.7.5 — Parche exclusivamente mobile
+   Desktop (>760px): sin cambios visuales respecto de v16.7.4.
+   Mobile (<=760px): mensaje -> acciones -> CAP -> evidencias, con scroll natural.
+   ========================================================================== */
+@media (max-width: 760px) {
+  body.no-scroll-home .home-commercial-hero {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background-position: 58% center !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: calc(100vw - 24px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 0 !important;
+    padding: 24px 0 22px !important;
+  }
+
+  /* Aplanamos solo en mobile el contenedor de copy para poder colocar CAP
+     antes de las evidencias sin duplicar contenido ni alterar desktop. */
+  body.no-scroll-home .home-commercial-hero .hero__inner > div:first-child {
+    display: contents !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .eyebrow {
+    order: 1;
+    margin: 0 0 12px !important;
+    font-size: 9.5px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .12em !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero h1 {
+    order: 2;
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-size: clamp(36px, 10vw, 46px) !important;
+    line-height: .99 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__lead {
+    order: 3;
+    max-width: 100% !important;
+    margin: 20px 0 0 !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__actions {
+    order: 4;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    gap: 10px !important;
+    margin: 24px 0 0 !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__actions .button {
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 16px !important;
+    font-size: 11px !important;
+  }
+
+  /* Corrección principal v16.7.5: en mobile CAP deja de heredar el
+     posicionamiento absoluto de desktop y vuelve al flujo del documento. */
+  body.no-scroll-home .home-commercial-hero .hero__visual {
+    order: 5;
+    position: relative !important;
+    inset: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 22px auto 0 !important;
+    overflow: visible !important;
+  }
+
+  body.no-scroll-home .hero__cap-link {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    border-radius: 0 !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__avatar {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: min(92vw, 430px) !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    transform: none !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__proof {
+    order: 6;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    max-width: none !important;
+    gap: 7px !important;
+    margin: 10px 0 0 !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .proof-pill {
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-height: 34px !important;
+    padding: 7px 12px !important;
+    font-size: 9.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Señales públicas y navegación: siguen después del hero, ya en flujo. */
+  body.no-scroll-home .home-identity-rail,
+  body.no-scroll-home .journey-nav--home {
+    position: static !important;
+    inset: auto !important;
+    width: calc(100vw - 24px) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+  }
+
+  body.no-scroll-home .home-identity-rail {
+    margin-top: 4px !important;
+    margin-bottom: 10px !important;
+    gap: 6px !important;
+  }
+
+  body.no-scroll-home .home-identity-rail .home-visit-counter,
+  body.no-scroll-home .home-linkedin-link {
+    min-height: 30px !important;
+    padding: 5px 9px !important;
+    font-size: 7.5px !important;
+  }
+
+  body.no-scroll-home .journey-nav--home {
+    margin-top: 0 !important;
+    margin-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@media (max-width: 420px) {
+  body.no-scroll-home .home-commercial-hero h1 {
+    font-size: clamp(35px, 10.2vw, 42px) !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__lead {
+    font-size: 14px !important;
+  }
+
+  body.no-scroll-home .home-commercial-hero .hero__avatar {
+    width: min(94vw, 405px) !important;
+  }
+}
