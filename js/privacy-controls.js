@@ -15,7 +15,7 @@
   const copy = {
     es: {
       title: "Analítica mínima y transparente.",
-      body: "VIA puede registrar un contador agregado de visitas y eventos técnicos anónimos para medir funcionamiento y mejorar la demostración. No enviamos el contenido de tus mensajes a la capa general de analítica.",
+      body: "VIA puede registrar eventos técnicos anónimos opcionales para medir funcionamiento. El contador público first-party es una función separada: deduplica un identificador aleatorio del navegador sin identificar a una persona física. No enviamos el contenido de tus mensajes a la analítica general.",
       accept: "Permitir analítica",
       reject: "Solo lo esencial",
       link: "Ver privacidad"
@@ -29,7 +29,7 @@
     },
     pt: {
       title: "Analítica mínima e transparente.",
-      body: "A VIA pode registrar um contador agregado de visitas e eventos técnicos anônimos para medir o funcionamento e melhorar a demonstração. O conteúdo das mensagens não é enviado à camada geral de analítica.",
+      body: "A VIA pode registrar eventos técnicos anônimos opcionais para medir o funcionamento. O contador público first-party é separado e deduplica um identificador aleatório do navegador sem identificar uma pessoa física. O conteúdo das mensagens não é enviado à analítica geral.",
       accept: "Permitir analítica",
       reject: "Somente o essencial",
       link: "Ver privacidade"

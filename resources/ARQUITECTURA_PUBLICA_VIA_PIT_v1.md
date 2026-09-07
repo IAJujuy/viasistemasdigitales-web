@@ -1,54 +1,23 @@
-# Arquitectura pública VIA / PIT
-
-## Cadena objetivo
+# Arquitectura pública VIA / PIT — v1.1
 
 ```text
-Visitante
-  → Web VIA / Demo CAP VIA
-  → API pública controlada
-  → Sistema PIT
-  → Caso + Timeline EVIN
-  → Operador humano identificado
-  → Respuesta y cierre
-  → Web VIA
+VISITANTE
+  ↓
+WEB VIA ──→ CONTADOR FIRST-PARTY (sólo número público)
+  ↓
+CAP VIA
+  ↓
+VIA CORE API
+  ↓
+POSTGRESQL + EVENTOS / HISTORIA EVIN
+  ↓
+PIT PRIVADO
+  ↓
+PERSONA HUMANA
+  ↓
+RESPUESTA / DECISIÓN AUTORIZADA
 ```
 
-## Separación de responsabilidades
+La Web no contiene secretos y no afirma persistencia si el backend no la confirma. CAP VIA es el único agente activo. La relación que debe conservarse es **visitante → CAP → conversación/historia → Persona Humana**, no una cadena multiagente.
 
-### Web pública
-
-- Presenta empresa, producto, demo y políticas.
-- No contiene secretos.
-- Utiliza una credencial temporal de conversación cuando el backend está activo.
-- Puede operar en modo local, conectado parcial o backend.
-
-### Sistema PIT
-
-- Gestiona identidad, roles, conversaciones, casos, asignación y estado.
-- Persiste mensajes antes de confirmar éxito.
-- Conserva la relación visitante → agente → operador humano.
-- Emite eventos EVIN y evidencia.
-
-### EVIN
-
-Cada acción relevante debe conservar:
-
-- actor;
-- entidad;
-- acción;
-- fecha y hora;
-- estado anterior y nuevo;
-- origen;
-- correlación;
-- evidencia;
-- resultado.
-
-## Ambientes
-
-- `local`: desarrollo y pruebas.
-- `staging`: demostración internacional con datos ficticios.
-- `production`: únicamente después de cerrar seguridad, aislamiento, backups, monitoreo y revisión legal.
-
-## Regla de verdad
-
-Una URL configurada no prueba integración. La interfaz solo debe mostrar “conectado” cuando exista verificación técnica mediante health check o una operación real confirmada.
+Principios: `EVENTO != CASO`, `HISTORIA != ESTADO`, procedencia explícita, Human Gate y soberanía de contexto por defecto.

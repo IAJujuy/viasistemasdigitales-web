@@ -2,7 +2,8 @@
 
 ## Gate 0 — Línea base
 
-- Release 16.7.7 congelada.
+- Release 16.7.7 congelada como rollback visual y operativo.
+- Candidata 16.8.1 construida sobre ese código original, sin rediseño de CSS.
 - Tests y manifiesto aprobados.
 - Repositorios y variables por ambiente documentados.
 

@@ -10,26 +10,25 @@
  * - backend: delega la respuesta al endpoint agentResponsePath. Solo debe
  *   activarse después de una prueba E2E real en staging.
  *
- * El contador público de visitas es agregado, no contiene secretos y solo se activa
- * después del consentimiento de analítica. Se limita a los hosts públicos definidos.
+ * El contador público es first-party y funcional: asigna un identificador aleatorio al navegador,
+ * el backend lo anonimiza con HMAC y deduplica su primera aparición. No depende del consentimiento
+ * de analítica opcional y no intenta identificar a una persona física.
  *
  * healthPath es opcional. Si queda vacío, la interfaz mostrará "backend
  * configurado" y no afirmará que la integración está verificada.
  */
 window.CAP_VIA_RUNTIME_CONFIG = Object.freeze({
-  environment: "public_demo",
-  apiBase: "",
-  agentMode: "local_demo",
-  agentResponsePath: "/api/public/chat/respond",
+  environment: "production",
+  apiBase: "https://api.viasistemasdigitales.com",
+  agentMode: "backend",
+  agentResponsePath: "/api/v1/public/chat/respond",
   healthPath: "",
   contactPath: "",
   requestTimeoutMs: 12000,
   pollIntervalMs: 5000,
-  allowLocalFallback: true,
+  allowLocalFallback: false,
   visitCounterEnabled: true,
-  visitCounterBaseUrl: "https://api.counterapi.dev/v1",
-  visitCounterNamespace: "via-sistemas-digitales-2026",
-  visitCounterName: "public-visits",
-  visitCounterWindowMinutes: 30,
+  visitCounterBaseUrl: "https://api.viasistemasdigitales.com",
+  visitCounterPath: "/api/v1/public/visitors",
   visitCounterHosts: ["viasistemasdigitales.com", "www.viasistemasdigitales.com"]
 });

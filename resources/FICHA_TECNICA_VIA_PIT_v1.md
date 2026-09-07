@@ -1,39 +1,15 @@
-# VIA / Sistema PIT — Ficha técnica pública
-
-**Versión:** 1.0  
-**Release web:** 16.7.7  
-**Estado:** demostrador funcional; integración productiva pendiente de validación E2E.
+# Ficha técnica pública — VIA / PIT
 
 ## Producto
+VIA fabrica sistemas y Puestos Inteligentes de Trabajo donde **CAP VIA**, software determinístico y personas autorizadas conservan contexto, estados, evidencia y trazabilidad.
 
-VIA fabrica **Puestos Inteligentes de Trabajo (PIT)**: entornos donde operadores humanos identificados y agentes de inteligencia artificial gestionan casos empresariales con estados, permisos, evidencia y trazabilidad.
+## Arquitectura activa
+`WEB VIA → CAP VIA → VIA Core → PostgreSQL + historia EVIN → PIT privado → Persona Humana → respuesta`.
 
-## Componentes públicos
+CAP VIA es el único agente activo de WEB VIA. Una conversación sólo se convierte en caso cuando existe trabajo posterior real (`EVENTO != CASO`).
 
-- Web corporativa trilingüe: español, inglés y portugués.
-- Demo CAP VIA con motor local explícito y contrato preparado para backend.
-- Sistema PIT: bandeja, casos, roles, asignación, eventos y respuestas humanas.
-- EVIN: paradigma Event-First para eventos, estados, evidencia y correlación.
-- Agentes tecnológicos: CAP VIA, Llamita VIA, Oruga VIA y JP VIA.
+## Autoridad
+CAP puede explicar, preguntar, estructurar y escalar. No fija precios no publicados, promete fechas, acepta contratos, compromete recursos ni afirma ejecución externa sin evidencia.
 
-## Controles verificados en esta release
-
-- Frontend sin secretos servidor a servidor.
-- Configuración pública de runtime separada.
-- Identificadores idempotentes.
-- Continuidad temporal en `sessionStorage`.
-- Analítica no esencial condicionada a consentimiento.
-- Estados de conexión, fallback y degradación explícitos.
-- Manifiesto SHA-256 y pruebas automáticas de release.
-- Activos web optimizados y miniaturas específicas.
-
-## Límites actuales
-
-- El paquete público permanece en `local_demo` por defecto.
-- No se afirma producción empresarial ni disponibilidad 24/7.
-- La cadena Web → PIT → operador → Web debe probarse en staging.
-- Aislamiento por organización, backups, MFA, observabilidad y respuesta a incidentes son bloqueantes antes de un piloto con datos reales.
-
-## Contacto
-
-`admin@viasistemasdigitales.com`
+## Estado
+El flujo E2E productivo sólo se declara cuando persistencia PostgreSQL, PIT, respuesta humana, TLS, backup/restore y observabilidad fueron verificados en el entorno objetivo.

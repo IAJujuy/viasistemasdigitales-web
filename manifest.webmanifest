@@ -1,7 +1,7 @@
 {
   "name": "VIA Sistemas Digitales",
   "short_name": "VIA",
-  "description": "Puestos Inteligentes de Trabajo con agentes de IA, evidencia y responsabilidad humana.",
+  "description": "Productos digitales y sistemas donde personas y CAP VIA trabajan con contexto, trazabilidad y autoridad humana.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7fbff",
@@ -18,5 +18,5 @@
       "type": "image/png"
     }
   ],
-  "version": "16.7.5"
+  "version": "16.8.1"
 }

@@ -29,10 +29,10 @@
 
   const config = window.CAP_VIA_CONFIG || {};
   const apiBase = String(config.apiBase || "").replace(/\/$/, "");
-  const release = String(config.release || "16.7.7");
+  const release = String(config.release || "16.8.1");
   const environment = String(config.environment || "local");
   const agentMode = config.agentMode === "backend" ? "backend" : "local_demo";
-  const agentResponsePath = String(config.agentResponsePath || "/api/public/chat/respond");
+  const agentResponsePath = String(config.agentResponsePath || "/api/v1/public/chat/respond");
   const healthPath = String(config.healthPath || "").trim();
   const requestTimeoutMs = Math.max(3000, Number(config.requestTimeoutMs) || 12000);
   const pollIntervalMs = Math.max(2500, Number(config.pollIntervalMs) || 5000);
@@ -58,7 +58,7 @@
       demoLabel: "Demo con datos ficticios",
       agentRole: "Agente de Inteligencia Operacional",
       talk: "Conversar",
-      introLead: "CAP VIA comprende necesidades, organiza contexto y orienta la creación de casos dentro del <strong>Sistema PIT.</strong>",
+      introLead: "CAP VIA recibe, comprende y organiza contexto para cerrar informativamente o continuar con una <strong>Persona Humana en el PIT.</strong>",
       pit: "Puestos Inteligentes de Trabajo.",
       eventFirst: "Eventos, evidencia y responsabilidad humana.",
       languages: "ES · EN · PT",
@@ -72,11 +72,11 @@
       inputPlaceholder: "Cuéntame sobre tu proceso, empresa o proyecto...",
       sendLabel: "Enviar mensaje",
       suggestImprove: "Mejorar una operación",
-      suggestAgent: "Evaluar un agente de IA",
+      suggestAgent: "Evaluar si un trabajo necesita un agente",
       suggestPit: "Conocer un Puesto Inteligente de Trabajo",
       suggestions: {
         improve: "Quiero mejorar una operación de mi empresa.",
-        agent: "Necesito evaluar un agente de inteligencia artificial.",
+        agent: "Quiero describir un trabajo real y evaluar si necesita un agente de inteligencia artificial.",
         pit: "Quiero conocer qué es un Puesto Inteligente de Trabajo."
       },
       initial: "Hola. Soy CAP VIA, el Agente de Inteligencia Operacional de VIA Sistemas Digitales. Esta es una demostración con datos ficticios. Puedo ayudarte a ordenar una necesidad inicial y explicar cómo funcionaría un Puesto Inteligente de Trabajo.\n\n¿Qué proceso, problema o proyecto te gustaría analizar?",
@@ -99,13 +99,13 @@
       reset: "Se inició una nueva conversación.",
       responses: {
         greeting: "Hola. Me alegra recibirte. Para comenzar, cuéntame qué organización, proceso o proyecto deseas analizar.",
-        privacy: "En la arquitectura objetivo, cada organización conserva control sobre sus datos, permisos, respaldos, exportación y retención. Esta demo local no debe recibir datos sensibles ni información real de terceros.\n\n¿Tu principal preocupación es la propiedad de los datos, el acceso de usuarios o la infraestructura?",
-        pit: "Un Puesto Inteligente de Trabajo representa una función operativa. Reúne cola de casos, contexto, agentes, operador responsable, estados, acciones permitidas y evidencia para que la continuidad no dependa de una sola persona.\n\n¿Qué función de tu organización te gustaría analizar primero?",
-        agent: "Un Agente de Inteligencia Operacional no se limita a responder preguntas. Trabaja dentro de una misión, fuentes, herramientas, permisos y límites definidos; registra sus intervenciones y escala decisiones a personas autorizadas.\n\n¿Qué función debería cumplir y qué información autorizada necesitaría?",
+        privacy: "La arquitectura objetivo minimiza los datos, separa contextos y conserva permisos y trazabilidad. Esta demo local no debe recibir datos sensibles ni información real de terceros, y no implica acceso cruzado entre productos.\n\n¿Tu principal preocupación es la finalidad de los datos, el acceso de usuarios o la infraestructura?",
+        pit: "Un Puesto Inteligente de Trabajo hace visible una operación: conversaciones o casos cuando realmente existen, contexto, estados, acciones permitidas, evidencia y una Persona Humana responsable. CAP VIA es el único agente activo en esta versión.\n\n¿Qué función de tu organización te gustaría analizar primero?",
+        agent: "Hoy CAP VIA es el único agente activo en WEB VIA. Un futuro agente sólo se justificaría si existe un trabajo real y repetido, con entradas, salidas, memoria, herramientas, autoridad, prohibiciones y desempeño medibles, y si una función determinística no lo resuelve mejor.\n\n¿Qué trabajo concreto y repetido quieres evaluar?",
         operation: "Antes de proponer tecnología conviene comprender la operación real: qué ocurre hoy, dónde aparece la demora o el error, quién interviene y qué resultado debería mejorar.\n\n¿En qué sector trabaja la organización y cuál es el problema operativo principal?",
         evin: "EVIN organiza una operación como eventos, estados, contexto, evidencia y decisiones. El objetivo no es ocultar la intervención humana, sino hacer visible quién actuó, cuándo, con qué información y con qué resultado.\n\n¿Deseas analizar una operación completa o comenzar por un caso demostrable?",
         language: "Esta release valida la experiencia local en español, inglés y portugués. Hindi y chino permanecen fuera de la promesa pública hasta contar con validación funcional y lingüística.\n\n¿Tu proyecto necesita atención multilingüe para clientes, proveedores o equipos internos?",
-        price: "El valor depende del proceso, las integraciones, los usuarios, los idiomas, la seguridad y la trazabilidad requerida. VIA propone comenzar con un diagnóstico y un piloto acotado, con alcance y métricas explícitas.\n\n¿Qué operación deseas resolver y cuántas personas participarían?",
+        price: "CAP VIA no fija ni negocia precios, fechas, contratos o compromisos de recursos. En un sistema conectado, una solicitud de ese tipo debe quedar en espera de una Persona Humana autorizada. Esta demo local sólo puede ayudarte a ordenar el contexto.\n\n¿Qué operación deseas resolver y qué alcance necesitas evaluar?",
         default: "Comprendo. Para convertir esa necesidad en una propuesta concreta, necesito ordenar el contexto. Cuéntame qué sucede actualmente, quiénes intervienen, qué información utilizan y qué resultado esperas mejorar."
       }
     },
@@ -114,7 +114,7 @@
       demoLabel: "Demo with fictional data",
       agentRole: "Operational Intelligence Agent",
       talk: "Start conversation",
-      introLead: "CAP VIA understands needs, structures context and guides case creation within the <strong>PIT System.</strong>",
+      introLead: "CAP VIA receives, understands and structures context for informational closure or <strong>human continuity in the PIT.</strong>",
       pit: "Intelligent Workstations.",
       eventFirst: "Events, evidence and human accountability.",
       languages: "ES · EN · PT",
@@ -128,11 +128,11 @@
       inputPlaceholder: "Tell me about your process, company or project...",
       sendLabel: "Send message",
       suggestImprove: "Improve an operation",
-      suggestAgent: "Evaluate an AI agent",
+      suggestAgent: "Check whether a job needs an AI agent",
       suggestPit: "Understand an Intelligent Workstation",
       suggestions: {
         improve: "I want to improve an operation in my company.",
-        agent: "I need to evaluate an artificial intelligence agent.",
+        agent: "I want to describe a real job and assess whether it actually needs an AI agent.",
         pit: "I want to understand what an Intelligent Workstation is."
       },
       initial: "Hello. I am CAP VIA, the Operational Intelligence Agent of VIA Sistemas Digitales. This is a demonstration with fictional data. I can help structure an initial need and explain how an Intelligent Workstation would operate.\n\nWhich process, problem or project would you like to analyze?",
@@ -155,13 +155,13 @@
       reset: "A new conversation was started.",
       responses: {
         greeting: "Hello. I am glad to meet you. To begin, tell me which organization, process or project you want to analyze.",
-        privacy: "In the target architecture, each organization keeps control of its data, permissions, backups, export and retention. This local demo should not receive sensitive information or real third-party data.\n\nIs your main concern data ownership, user access or infrastructure?",
-        pit: "An Intelligent Workstation represents an operational function. It brings together a case queue, context, agents, an accountable operator, states, permitted actions and evidence so continuity does not depend on one person.\n\nWhich function in your organization would you analyze first?",
-        agent: "An Operational Intelligence Agent is not limited to answering questions. It works within a defined mission, sources, tools, permissions and limits; records its interventions and escalates decisions to authorized people.\n\nWhat function should it perform and what authorized information would it need?",
+        privacy: "The target architecture minimizes data, separates contexts and preserves permissions and traceability. This local demo should not receive sensitive information or real third-party data, and it does not imply cross-product access.\n\nIs your main concern data purpose, user access or infrastructure?",
+        pit: "An Intelligent Workstation makes an operation visible: conversations or cases when real follow-up work exists, context, states, permitted actions, evidence and an accountable Human. CAP VIA is the only active agent in this release.\n\nWhich function in your organization would you analyze first?",
+        agent: "Today CAP VIA is the only active agent in WEB VIA. A future agent is justified only by real, repeated work with defined inputs, outputs, memory, tools, authority, prohibitions and measurable performance, and only when deterministic software would not solve it better.\n\nWhich concrete, repeated job do you want to assess?",
         operation: "Before proposing technology, it is useful to understand the real operation: what happens today, where delays or errors appear, who is involved and which outcome should improve.\n\nWhich sector does the organization operate in and what is the main operational problem?",
         evin: "EVIN structures an operation as events, states, context, evidence and decisions. Its purpose is not to hide human intervention, but to show who acted, when, with which information and with which result.\n\nWould you like to analyze a complete operation or start with a demonstrable case?",
         language: "This release validates the local experience in Spanish, English and Portuguese. Hindi and Chinese remain outside the public claim until functional and linguistic validation exists.\n\nDoes your project require multilingual service for customers, suppliers or internal teams?",
-        price: "Cost depends on the process, integrations, users, languages, security and required traceability. VIA proposes starting with a diagnosis and a focused pilot with explicit scope and metrics.\n\nWhich operation do you want to address and how many people would participate?",
+        price: "CAP VIA does not set or negotiate prices, dates, contracts or resource commitments. In a connected system, that request must wait for an authorized Human. This local demo can only help structure the context.\n\nWhich operation do you want to address and what scope should be evaluated?",
         default: "I understand. To turn that need into a concrete proposal, I need to structure the context. Tell me what happens today, who is involved, which information they use and which outcome you expect to improve."
       }
     },
@@ -170,7 +170,7 @@
       demoLabel: "Demo com dados fictícios",
       agentRole: "Agente de Inteligência Operacional",
       talk: "Conversar",
-      introLead: "CAP VIA compreende necessidades, organiza contexto e orienta a criação de casos dentro do <strong>Sistema PIT.</strong>",
+      introLead: "CAP VIA recebe, compreende e organiza contexto para encerramento informativo ou <strong>continuidade Humana no PIT.</strong>",
       pit: "Postos Inteligentes de Trabalho.",
       eventFirst: "Eventos, evidência e responsabilidade humana.",
       languages: "ES · EN · PT",
@@ -184,11 +184,11 @@
       inputPlaceholder: "Conte sobre seu processo, empresa ou projeto...",
       sendLabel: "Enviar mensagem",
       suggestImprove: "Melhorar uma operação",
-      suggestAgent: "Avaliar um agente de IA",
+      suggestAgent: "Avaliar se um trabalho precisa de agente",
       suggestPit: "Conhecer um Posto Inteligente de Trabalho",
       suggestions: {
         improve: "Quero melhorar uma operação da minha empresa.",
-        agent: "Preciso avaliar um agente de inteligência artificial.",
+        agent: "Quero descrever um trabalho real e avaliar se ele realmente precisa de um agente de IA.",
         pit: "Quero conhecer o que é um Posto Inteligente de Trabalho."
       },
       initial: "Olá. Sou CAP VIA, o Agente de Inteligência Operacional da VIA Sistemas Digitales. Esta é uma demonstração com dados fictícios. Posso ajudar a organizar uma necessidade inicial e explicar como funcionaria um Posto Inteligente de Trabalho.\n\nQual processo, problema ou projeto você gostaria de analisar?",
@@ -211,13 +211,13 @@
       reset: "Uma nova conversa foi iniciada.",
       responses: {
         greeting: "Olá. É um prazer receber você. Para começar, conte qual organização, processo ou projeto deseja analisar.",
-        privacy: "Na arquitetura alvo, cada organização mantém controle sobre seus dados, permissões, backups, exportação e retenção. Esta demo local não deve receber dados sensíveis nem informações reais de terceiros.\n\nSua principal preocupação é a propriedade dos dados, o acesso de usuários ou a infraestrutura?",
-        pit: "Um Posto Inteligente de Trabalho representa uma função operacional. Reúne fila de casos, contexto, agentes, operador responsável, estados, ações permitidas e evidência para que a continuidade não dependa de uma única pessoa.\n\nQual função da sua organização você gostaria de analisar primeiro?",
-        agent: "Um Agente de Inteligência Operacional não se limita a responder perguntas. Trabalha dentro de uma missão, fontes, ferramentas, permissões e limites definidos; registra suas intervenções e escala decisões para pessoas autorizadas.\n\nQual função deveria cumprir e quais informações autorizadas precisaria?",
+        privacy: "A arquitetura alvo minimiza dados, separa contextos e preserva permissões e rastreabilidade. Esta demo local não deve receber dados sensíveis nem informações reais de terceiros e não implica acesso cruzado entre produtos.\n\nSua principal preocupação é a finalidade dos dados, o acesso de usuários ou a infraestrutura?",
+        pit: "Um Posto Inteligente de Trabalho torna uma operação visível: conversas ou casos quando existe trabalho posterior real, contexto, estados, ações permitidas, evidência e uma Pessoa Humana responsável. CAP VIA é o único agente ativo nesta versão.\n\nQual função da sua organização você gostaria de analisar primeiro?",
+        agent: "Hoje CAP VIA é o único agente ativo na WEB VIA. Um futuro agente só se justifica por trabalho real e repetido, com entradas, saídas, memória, ferramentas, autoridade, proibições e desempenho mensuráveis, e apenas se software determinístico não resolver melhor.\n\nQual trabalho concreto e repetido você quer avaliar?",
         operation: "Antes de propor tecnologia, convém compreender a operação real: o que acontece hoje, onde surge a demora ou o erro, quem participa e qual resultado deveria melhorar.\n\nEm qual setor a organização atua e qual é o principal problema operacional?",
         evin: "EVIN organiza uma operação como eventos, estados, contexto, evidência e decisões. O objetivo não é esconder a intervenção humana, mas tornar visível quem atuou, quando, com quais informações e com qual resultado.\n\nVocê deseja analisar uma operação completa ou começar por um caso demonstrável?",
         language: "Esta release valida a experiência local em espanhol, inglês e português. Hindi e chinês permanecem fora da promessa pública até existir validação funcional e linguística.\n\nSeu projeto precisa de atendimento multilíngue para clientes, fornecedores ou equipes internas?",
-        price: "O valor depende do processo, das integrações, dos usuários, dos idiomas, da segurança e da rastreabilidade exigida. A VIA propõe começar com um diagnóstico e um piloto limitado, com escopo e métricas explícitas.\n\nQual operação deseja resolver e quantas pessoas participariam?",
+        price: "CAP VIA não define nem negocia preços, datas, contratos ou compromissos de recursos. Em um sistema conectado, esse pedido deve aguardar uma Pessoa Humana autorizada. Esta demo local só pode ajudar a organizar o contexto.\n\nQual operação deseja resolver e qual escopo precisa ser avaliado?",
         default: "Compreendo. Para transformar essa necessidade em uma proposta concreta, preciso organizar o contexto. Conte o que acontece hoje, quem participa, quais informações utilizam e qual resultado espera melhorar."
       }
     }
@@ -429,7 +429,7 @@
       sessionRemove(conversationTokenKey);
     }
     if (conversationToken) return conversationToken;
-    const data = await publicApi("/api/public/conversations", {
+    const data = await publicApi("/api/v1/public/conversations", {
       method: "POST",
       body: JSON.stringify({ conversationId, browserSessionId })
     });
@@ -451,33 +451,44 @@
   }
 
   function eventPayload(eventType, extra = {}, forcedConversationId = conversationId) {
+    const eventId = createId("EV");
+    const correlationId = forcedConversationId || browserSessionId;
+    const systemObserved = new Set(["fallback_used", "error_observed", "human_message_received"]);
+    const consent = hasAnalyticsConsent();
     return {
-      eventId: createId("EV"),
+      eventId,
       eventType,
+      schemaVersion: config.eventEnvelopeVersion || "1.1",
+      dedupKey: eventId,
+      contextScope: "web-via:public",
+      source: config.sourceSite || "VIA Sistemas Digitales Web",
+      occurredAt: new Date().toISOString(),
       sessionId: browserSessionId,
       conversationId: forcedConversationId || null,
+      entityType: forcedConversationId ? "conversation" : "navigation_session",
+      entityId: correlationId,
+      actorType: systemObserved.has(eventType) ? "system" : "visitor",
+      actorId: null,
+      correlationId,
+      evidenceRefs: [],
+      payload: { ...extra },
       sourceSite: config.sourceSite || "VIA Sistemas Digitales Web",
       pagePath: location.pathname,
       language,
-      referrer: safeReferrer(),
-      createdAt: new Date().toISOString(),
+      referrer: consent ? safeReferrer() : null,
       metadata: {
-        eventVersion: config.eventEnvelopeVersion || "1.0",
-        sourceAgent: config.sourceAgent || "CAP_VIA_WEB",
         release,
         environment,
         agentMode,
         healthVerified,
-        analyticsConsent: hasAnalyticsConsent() ? "granted" : "not_granted",
-        viewport: `${window.innerWidth}x${window.innerHeight}`,
-        ...extra
+        ...(consent ? { viewport: `${window.innerWidth}x${window.innerHeight}` } : {})
       }
     };
   }
 
   function recordPublicEvent(eventType, extra = {}, forcedConversationId = conversationId, essential = true) {
     if (!apiBase || (!essential && !hasAnalyticsConsent())) return Promise.resolve(null);
-    return publicApi("/api/public/events", {
+    return publicApi("/api/v1/public/events", {
       method: "POST",
       body: JSON.stringify(eventPayload(eventType, extra, forcedConversationId))
     }).catch(() => null);
@@ -485,7 +496,7 @@
 
   async function persistUserMessage(message, messageId) {
     if (!apiBase) return null;
-    return withConversationToken((token) => publicApi("/api/public/chat/messages", {
+    return withConversationToken((token) => publicApi("/api/v1/public/chat/messages", {
       method: "POST",
       headers: { "X-Conversation-Token": token },
       body: JSON.stringify({
@@ -729,16 +740,16 @@
         persistUserMessage(text, userMessageId).catch(() => null);
         answer = await localAnswer(text);
         answer.source = "local_fallback";
-        recordPublicEvent("fallback_used", { reason: error.message }, conversationId, true);
+        recordPublicEvent("fallback_used", { stage: "agent_response" }, conversationId, true);
       }
       hideTyping();
       addMessage("assistant", answer.text, { messageId: answer.messageId, createdAt: answer.createdAt, source: answer.source });
-      recordPublicEvent("conversation_message_completed", { source: answer.source }, conversationId, true);
+
     } catch (error) {
       hideTyping();
       setConnectionState("degraded");
       addMessage("assistant", copy.error, { messageId: createId("SYSTEM"), source: "system_error" });
-      recordPublicEvent("error_observed", { stage: "submit", message: String(error?.message || "unknown") }, conversationId, true);
+      recordPublicEvent("error_observed", { stage: "submit" }, conversationId, true);
     } finally {
       sendButton.disabled = false;
       elements.input.focus();
@@ -770,7 +781,7 @@
     if (!apiBase || !conversationStarted || !conversationId || document.hidden || !navigator.onLine) return;
     try {
       const data = await withConversationToken((token) => publicApi(
-        `/api/public/chat/${encodeURIComponent(conversationId)}/messages?after=${lastRemoteMessageId}`,
+        `/api/v1/public/chat/${encodeURIComponent(conversationId)}/messages?after=${lastRemoteMessageId}`,
         { headers: { "X-Conversation-Token": token, "X-Browser-Session-Id": browserSessionId } }
       ));
       for (const item of data?.messages || []) {
@@ -780,7 +791,7 @@
         const added = addMessage("assistant", item.message, { messageId: item.message_id, createdAt: item.created_at_server, source: "human" });
         if (added) {
           announce(copy.humanReceived);
-          recordPublicEvent("human_response_received", { messageId: item.message_id }, conversationId, true);
+          recordPublicEvent("human_message_received", { messageId: item.message_id }, conversationId, true);
         }
       }
       if (healthPath || data) setConnectionState("connected");
@@ -802,7 +813,7 @@
     const durationSeconds = Math.round((Date.now() - pageStartedAt) / 1000);
     const payload = eventPayload("page_session_end", { durationSeconds, conversationActive: conversationStarted });
     payload.durationSeconds = durationSeconds;
-    navigator.sendBeacon(`${apiBase}/api/public/events`, new Blob([JSON.stringify(payload)], { type: "application/json" }));
+    navigator.sendBeacon(`${apiBase}/api/v1/public/events`, new Blob([JSON.stringify(payload)], { type: "application/json" }));
   }
 
   updateStaticTranslations();

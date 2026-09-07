@@ -3,7 +3,7 @@
 
   const runtime = window.CAP_VIA_RUNTIME_CONFIG || {};
   const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-  const release = "16.7.7";
+  const release = "16.8.1";
 
   function normalizeApiBase(value) {
     const configured = String(value || "").trim();
@@ -20,7 +20,7 @@
     environment: String(runtime.environment || (isLocal ? "local" : "public_demo")),
     apiBase,
     agentMode,
-    agentResponsePath: String(runtime.agentResponsePath || "/api/public/chat/respond"),
+    agentResponsePath: String(runtime.agentResponsePath || "/api/v1/public/chat/respond"),
     healthPath: String(runtime.healthPath || ""),
     contactPath: String(runtime.contactPath || ""),
     requestTimeoutMs: Math.max(3000, Number(runtime.requestTimeoutMs) || 12000),
@@ -28,14 +28,11 @@
     allowLocalFallback: runtime.allowLocalFallback !== false,
     integrationEnabled: Boolean(apiBase),
     sourceSite: "VIA Sistemas Digitales Web",
-    sourceAgent: "CAP_VIA_WEB",
-    eventEnvelopeVersion: "1.0",
+    eventEnvelopeVersion: "1.1",
     analyticsConsentKey: "via-analytics-consent-v1",
     visitCounterEnabled: runtime.visitCounterEnabled !== false,
-    visitCounterBaseUrl: String(runtime.visitCounterBaseUrl || "https://api.counterapi.dev/v1").replace(/\/$/, ""),
-    visitCounterNamespace: String(runtime.visitCounterNamespace || "via-sistemas-digitales-2026"),
-    visitCounterName: String(runtime.visitCounterName || "public-visits"),
-    visitCounterWindowMinutes: Math.max(5, Number(runtime.visitCounterWindowMinutes) || 30),
+    visitCounterBaseUrl: normalizeApiBase(runtime.visitCounterBaseUrl) || apiBase || (isLocal ? "http://localhost:3000" : "https://api.viasistemasdigitales.com"),
+    visitCounterPath: String(runtime.visitCounterPath || "/api/v1/public/visitors"),
     visitCounterHosts: Object.freeze(Array.isArray(runtime.visitCounterHosts) && runtime.visitCounterHosts.length
       ? runtime.visitCounterHosts.map((host) => String(host).toLowerCase())
       : ["viasistemasdigitales.com", "www.viasistemasdigitales.com"]),
